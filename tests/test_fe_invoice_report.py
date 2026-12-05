@@ -41,6 +41,13 @@ class TestFeInvoiceReport(AccountTestInvoicingCommon):
         self.assertNotIn('CONSUMIDOR FINAL', block)
         self.assertNotRegex(block, r'>\s*CF\s*<')
 
+    def test_address_window_hidden_only_for_generic_buyer(self):
+        rule = "div[name='address'] { display: none !important; }"
+        self.partner_a.write({'name': 'CONSUMIDOR FINAL', 'ruc': 'CF', 'vat': False})
+        self.assertIn(rule, self._html(self._invoice('02')).replace('&#39;', "'"))
+        self.partner_a.write({'name': 'Maria Contado Perez'})
+        self.assertNotIn(rule, self._html(self._invoice('02')).replace('&#39;', "'"))
+
     def test_real_buyer_is_printed(self):
         self.partner_a.write({'name': 'Maria Contado Perez'})
         self.assertIn('Maria Contado Perez', self._receptor_block(self._html(self._invoice('02'))))

@@ -22,6 +22,10 @@
               display: none !important;
             }
           </style>
+          <!-- The layout's address window prints the contact too: hide it for a placeholder consumidor final (#2183). -->
+          <style t-if="' '.join((o.partner_id.name or '').lower().replace('.', ' ').split()) in ('consumidor final', 'cliente final', 'cliente contado', 'cliente de contado', 'a cliente contado', 'contado', 'cf')">
+            div[name='address'] { display: none !important; }
+          </style>
 
           <!-- DGI Title Block -->
           <div class="text-center mb-2">
