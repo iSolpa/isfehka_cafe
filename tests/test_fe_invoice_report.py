@@ -31,6 +31,20 @@ class TestFeInvoiceReport(AccountTestInvoicingCommon):
         html, _kind = report._render_qweb_html('account.report_invoice', move.ids)
         return html.decode() if isinstance(html, bytes) else str(html)
 
+    def _receptor_block(self, html):
+        start = html.index('Receptor:</strong>')
+        return html[start:html.index('Sucursal:</strong>', start)]
+
+    def test_generic_buyer_prints_no_name_nor_ruc(self):
+        self.partner_a.write({'name': 'CONSUMIDOR FINAL', 'ruc': 'CF', 'vat': False})
+        block = self._receptor_block(self._html(self._invoice('02')))
+        self.assertNotIn('CONSUMIDOR FINAL', block)
+        self.assertNotRegex(block, r'>\s*CF\s*<')
+
+    def test_real_buyer_is_printed(self):
+        self.partner_a.write({'name': 'Maria Contado Perez'})
+        self.assertIn('Maria Contado Perez', self._receptor_block(self._html(self._invoice('02'))))
+
     def test_time_does_not_depend_on_who_prints(self):
         move = self._invoice()
         groups = 'account.group_account_invoice,base.group_user'
