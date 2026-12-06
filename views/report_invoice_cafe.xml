@@ -73,7 +73,7 @@
               <t t-set="generic_buyer" t-value="' '.join((o.partner_id.name or '').lower().replace('.', ' ').split()) in ('consumidor final', 'cliente final', 'cliente contado', 'cliente de contado', 'a cliente contado', 'contado', 'cf')"/>
               <div><strong>Receptor:</strong> <t t-if="not generic_buyer" t-esc="o.partner_id.name or ''"/></div>
               <div><strong>Tipo:</strong> <span t-field="o.partner_id.tipo_cliente_fe"/></div>
-              <div><strong>RUC:</strong> <t t-if="not generic_buyer"><t t-esc="o.partner_id.vat or ''"/></t></div>
+              <div><strong>RUC:</strong> <t t-if="not generic_buyer"><t t-esc="o.partner_id.vat or o._hka_consumidor_cedula() or ''"/></t></div>
               <div><strong>Teléfono:</strong> <t t-esc="o.partner_id.phone or ''"/></div>
               <div><strong>Dirección:</strong> <t t-esc="o.partner_id.contact_address or ''"/></div>
             </div>

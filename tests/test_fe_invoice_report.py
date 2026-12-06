@@ -48,6 +48,10 @@ class TestFeInvoiceReport(AccountTestInvoicingCommon):
         self.partner_a.write({'name': 'Maria Contado Perez'})
         self.assertNotIn(rule, self._html(self._invoice('02')).replace('&#39;', "'"))
 
+    def test_buyer_cedula_is_printed(self):
+        self.partner_a.write({'name': 'Maria Contado Perez', 'ruc': 'E-8-123456', 'vat': False, 'tipo_cliente_fe': '02'})
+        self.assertIn('E-8-123456', self._receptor_block(self._html(self._invoice('02'))))
+
     def test_real_buyer_is_printed(self):
         self.partner_a.write({'name': 'Maria Contado Perez'})
         self.assertIn('Maria Contado Perez', self._receptor_block(self._html(self._invoice('02'))))
